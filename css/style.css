@@ -13,7 +13,7 @@ body {
 }
 
 /* Header styles */
-header{
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -24,13 +24,13 @@ header{
 }
 
 /* Brand styles */
-.brand{
+.brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
 
-.brand-icon{
+.brand-icon {
     color: #2563eb;
     flex-shrink: 0;
 }
@@ -55,43 +55,37 @@ button {
 }
 
 .btn-secondary {
+    background-color: #2563eb;
+    color: white;
+    padding: 0.75rem 1.5rem;
+}
+
+.btn-secondary:hover { 
+    background-color: #1d4ed8; 
+}
+
+.btn-warning {
     background-color: #e5e7eb;
     color: #374151;
     padding: 0.75rem 1.5rem;
 }
 
-.btn-secondary:hover { 
-    background-color: #d1d5db; 
-}
-
-.btn-warning {
-    background-color: #ffc107;
-    color: #000;
-    padding: 0.75rem 1.5rem;
-}
-
 .btn-warning:hover {
-    background-color: #e0a800;
+    background-color: #d1d5db;
 }
 
 /* Main container */
-.container{
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.5rem;
+.container {
     max-width: 1200px;
     margin: 0 auto;
 }
 
 /* Book Grid Styles */
-.library-grid{
+.library-grid {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 /* Styles when the library is empty */
@@ -126,12 +120,12 @@ button {
     line-height: 1.5;
 }
 
-
 /* Book cards */
 .book-card {
     background: white;
     padding: 1.5rem;
     border-radius: 8px;
+    border-left: 6px solid #cbd5e1;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
@@ -139,7 +133,15 @@ button {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.book-card:hover{
+.book-card:has(.btn-status.read) {
+    border-left-color: #16a34a;
+}
+
+.book-card:has(.btn-status.not-read) {
+    border-left-color: #dc2626;
+}
+
+.book-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
@@ -160,25 +162,25 @@ button {
     margin-top: auto;
 }
 
-.card-actions{
+.card-actions {
     display: flex;
     gap: 0.5rem;
     margin-top: 0.5rem;
 }
 
-.btn-status {
+.btn-status,
+.btn-delete {
+    flex: 1;
     padding: 0.5rem;
     font-size: 0.9rem;
-    margin-top: auto;
 }
-
 
 .btn-status.read { 
     background-color: #dcfce7; 
     color: #15803d; 
 }
 
-.btn-status.read:hover{
+.btn-status.read:hover {
     background-color: #166534;
     color: white;
 }
@@ -188,7 +190,7 @@ button {
     color: #b91c1c; 
 }
 
-.btn-status.not-read:hover{
+.btn-status.not-read:hover {
     background-color: #991b1b;
     color: white;
 }
@@ -196,8 +198,6 @@ button {
 .btn-delete {
     background-color: #f3f4f6;
     color: #4b5563;
-    padding: 0.5rem;
-    font-size: 0.9rem;
 }
 
 .btn-delete:hover { 
@@ -205,13 +205,12 @@ button {
     color: white; 
 }
 
-
-/* Modal Styles (Hidden by default) */
+/* Modal Styles */
 .modal-overlay {
     border: none;
     border-radius: 8px;
     padding: 2rem;
-    width: 100%;
+    width: calc(100% - 2rem);
     max-width: 400px;
     background-color: white;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -220,33 +219,19 @@ button {
     left: 50%;
     transform: translate(-50%, -50%);
     margin: 0;
-    
 }
 
-.modal-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.modal-overlay::backdrop{
+.modal-overlay::backdrop {
     background-color: rgba(15, 23, 42, 0.6);
     backdrop-filter: blur(4px);
 }
 
-.modal-overlay h2{
+.modal-overlay h2 {
     font-size: 1.5rem;
     font-weight: 700;
     color: #1e293b;
     margin-bottom: 1.5rem;
 }
-
-.modal-content {
-    background: transparent;
-    padding: 0;
-    box-shadow: none;
-    width: 100%;
-}
-
 
 /* Modal Form Styles */
 .form-group {
@@ -271,7 +256,6 @@ button {
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-
 .form-group input[type="text"]:focus,
 .form-group input[type="number"]:focus {
     border-color: #2563eb;
@@ -280,7 +264,6 @@ button {
 
 /* Checkbox of modal form */
 .checkbox-group {
-    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 0.75rem;
