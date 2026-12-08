@@ -32,6 +32,19 @@ Book.prototype.toggleRead = function() {
 function displayBooks(){
     libraryGrid.innerHTML = '';
 
+    if (myLibrary.length === 0) {
+        libraryGrid.innerHTML = `
+            <li class="empty-state">
+                <svg xmlns="http://w3.org" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+                <h3>Your shelf is empty</h3>
+                <p>Click "Add Book" in the top right to start building your collection.</p>
+            </li>
+        `;
+        return;
+    }
+
     // Iterating each book from the array
     myLibrary.forEach((book) =>{ 
         const card = document.createElement('li');
@@ -104,3 +117,5 @@ function addBookToLibrary(title, author, pages, read){
     const newBook = new Book (title, author, pages, read);
     myLibrary.push(newBook);
 }
+
+displayBooks();
