@@ -1,4 +1,4 @@
-// Class
+// Class Book
 class Book{
     constructor(title, author, pages, read){
         this.id = crypto.randomUUID;
@@ -13,6 +13,7 @@ class Book{
     }
 }
 
+// Class Library
 class Library{
     constructor(){
         this.books = [];
