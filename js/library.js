@@ -1,43 +1,53 @@
+// Class
+class Book{
+    constructor(title, author, pages, read){
+        this.id = crypto.randomUUID;
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+    }
+
+    toggleRead(){
+        this.read = !this.read;
+    }
+}
+
+class Library{
+    constructor(){
+        this.books = [];
+    }
+
+    addBook(title, author, pages, read){
+        const newBook = new Book(title, author, pages, read);
+        this.books.push(newBook);
+    }
+
+    deleteBook(id){
+        this.books = this.books.filter((book) => book.id !== id);
+    }
+
+    getBooks(){
+        return this.books;
+    }
+}
+
 // Variables & DOM Selectors
-const myLibrary = [];
+const myLibrary = new Library();
+
 const openModalBtn = document.querySelector('.btn-primary');
 const closeModalBtn = document.querySelector('.btn-warning');
 const modal = document.querySelector('.modal-overlay');
 const libraryGrid = document.querySelector('.library-grid');
 const bookForm = document.querySelector('form');
 
-// Book Constructor
-function Book(title, author, pages, read) {
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-}
 
-// Prototype method to toggle read status
-Book.prototype.toggleRead = function() {
-    this.read = !this.read;
-};
-
-// Core Library Functions
-function addBookToLibrary(title, author, pages, read) {
-    const newBook = new Book(title, author, pages, read);
-    myLibrary.push(newBook);
-}
-
-function deleteBook(id) {
-    const index = myLibrary.findIndex((book) => book.id === id);
-    if (index !== -1) {
-        myLibrary.splice(index, 1);
-        displayBooks();
-    }
-}
-
+// DOM Render
 function displayBooks() {
     libraryGrid.innerHTML = '';
+    const books = myLibrary.getBooks();
 
-    if (myLibrary.length === 0) {
+    if (books.length === 0) {
         libraryGrid.innerHTML = `
             <li class="empty-state">
                 <svg xmlns="http://w3.org" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -50,7 +60,7 @@ function displayBooks() {
         return;
     }
 
-    myLibrary.forEach((book) => {
+    books.forEach((book) => {
         const card = document.createElement('li');
         card.classList.add('book-card');
         card.dataset.id = book.id;
@@ -74,7 +84,8 @@ function displayBooks() {
 
         const deleteBtn = card.querySelector('.btn-delete');
         deleteBtn.addEventListener('click', () => {
-            deleteBook(book.id);
+            myLibrary.deleteBook(book.id);
+            displayBooks();
         });
 
         const statusBtn = card.querySelector('.btn-status');
@@ -102,10 +113,10 @@ bookForm.addEventListener('submit', (e) => {
 
     const title = document.querySelector('#title').value.trim();
     const author = document.querySelector('#author').value.trim();
-    const pages = Number(document.querySelector('#pages').value);
+    const pages = document.querySelector('#pages').value;
     const isRead = document.querySelector('#is-read').checked;
 
-    addBookToLibrary(title, author, pages, isRead);
+    myLibrary.addBook(title, author, pages, isRead);
     displayBooks();
 
     bookForm.reset();
