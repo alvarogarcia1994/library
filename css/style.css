@@ -1,41 +1,68 @@
+/* --- Variables --- */
+:root {
+    --bg-paper: #f8f5f0;    
+    --bg-card: #ffffff;         
+    --text-ink: #1c1917;        
+    --text-muted: #57534e;      
+    --accent-forest: #1e3a2f;   
+    --accent-hover: #142820;    
+    --border-sand: #e6e0d6;     
+    --font-serif: 'Lora', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
 /* --- Reset --- */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
 }
 
 body {
-    background-color: #f4f4f6;
-    color: #1a1a1a;
-    padding: 2rem;
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    padding: 2.5rem 2rem;
 }
 
-/* Header styles */
+/* --- Header & Brand --- */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     max-width: 1200px;
     margin: 0 auto 2.5rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-sand);
 }
 
-/* Brand styles */
 .brand {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
 }
 
 .brand-icon {
-    color: #2563eb;
+    color: var(--accent-forest);
     flex-shrink: 0;
 }
 
-/* Button styles */
+.brand-text h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-ink);
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* --- Buttons --- */
 button {
     cursor: pointer;
     border: none;
@@ -44,24 +71,16 @@ button {
     transition: background 0.3s ease;
 }
 
-.btn-primary {
-    background-color: #2563eb;
-    color: white;
-    padding: 0.75rem 1.5rem;
-}
-
-.btn-primary:hover { 
-    background-color: #1d4ed8; 
-}
-
+.btn-primary,
 .btn-secondary {
-    background-color: #2563eb;
+    background-color: var(--accent-forest);
     color: white;
     padding: 0.75rem 1.5rem;
 }
 
-.btn-secondary:hover { 
-    background-color: #1d4ed8; 
+.btn-primary:hover,
+.btn-secondary:hover {
+    background-color: var(--accent-hover);
 }
 
 .btn-warning {
@@ -74,13 +93,12 @@ button {
     background-color: #d1d5db;
 }
 
-/* Main container */
+/* --- Main Container & Grid --- */
 .container {
     max-width: 1200px;
     margin: 0 auto;
 }
 
-/* Book Grid Styles */
 .library-grid {
     list-style: none;
     display: grid;
@@ -88,7 +106,7 @@ button {
     gap: 1.5rem;
 }
 
-/* Styles when the library is empty */
+/* --- Empty State --- */
 .empty-state {
     grid-column: 1 / -1;
     display: flex;
@@ -97,20 +115,22 @@ button {
     justify-content: center;
     text-align: center;
     padding: 4rem 2rem;
-    background-color: #f8fafc;
-    border: 2px dashed #cbd5e1;
+    background-color: #f3efe8;
+    border: 2px dashed var(--border-sand);
     border-radius: 12px;
-    color: #64748b;
+    color: var(--text-muted);
     gap: 0.75rem;
 }
 
 .empty-state svg {
-    color: #94a3b8;
+    color: var(--accent-forest);
+    opacity: 0.7;
     margin-bottom: 0.5rem;
 }
 
 .empty-state h3 {
-    color: #1e293b;
+    font-family: var(--font-serif);
+    color: var(--text-ink);
     font-size: 1.25rem;
 }
 
@@ -120,13 +140,13 @@ button {
     line-height: 1.5;
 }
 
-/* Book cards */
+/* --- Book Cards --- */
 .book-card {
-    background: white;
+    background: var(--bg-card);
     padding: 1.5rem;
     border-radius: 8px;
-    border-left: 6px solid #cbd5e1;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid var(--border-sand);
+    box-shadow: 0 4px 6px -1px rgba(28, 25, 23, 0.08);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -143,21 +163,23 @@ button {
 
 .book-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(28, 25, 23, 0.12);
 }
 
 .book-title { 
-    font-size: 1.25rem; 
-    font-weight: 700; 
+    font-family: var(--font-serif);
+    font-size: 1.3rem; 
+    font-weight: 700;
+    color: var(--text-ink); 
 }
 
 .book-author { 
-    color: #4b5563; 
+    color: var(--text-muted); 
     font-style: italic; 
 }
 
 .book-pages { 
-    color: #6b7280;
+    color: var(--text-muted);
     font-size: 0.9rem; 
     margin-top: auto;
 }
@@ -205,15 +227,15 @@ button {
     color: white; 
 }
 
-/* Modal Styles */
+/* --- Modal & Form Styles --- */
 .modal-overlay {
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 2rem;
     width: calc(100% - 2rem);
-    max-width: 400px;
-    background-color: white;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    max-width: 420px;
+    background-color: var(--bg-card);
+    box-shadow: 0 20px 25px -5px rgba(28, 25, 23, 0.15);
     position: fixed;
     top: 50%;
     left: 50%;
@@ -222,18 +244,25 @@ button {
 }
 
 .modal-overlay::backdrop {
-    background-color: rgba(15, 23, 42, 0.6);
+    background-color: rgba(28, 25, 23, 0.55);
     backdrop-filter: blur(4px);
 }
 
 .modal-overlay h2 {
-    font-size: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
     font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 1.5rem;
+    color: var(--text-ink);
+    margin-bottom: 1rem;
 }
 
-/* Modal Form Styles */
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-sand);
+}
+
 .form-group {
     display: flex;
     flex-direction: column;
@@ -241,37 +270,81 @@ button {
     margin-bottom: 1.25rem;
 }
 
-.form-group label { 
-    font-weight: 500; 
-    font-size: 0.9rem; 
+.form-group label {
+    color: var(--text-ink);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .form-group input[type="text"],
 .form-group input[type="number"] {
-    padding: 0.75rem;
-    border: 1px solid #d1d5db;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-sand);
+    color: var(--text-ink);
+    padding: 0.75rem 0.9rem;
     border-radius: 6px;
     font-size: 0.95rem;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .form-group input[type="text"]:focus,
 .form-group input[type="number"]:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    background-color: #ffffff;
+    border-color: var(--accent-forest);
+    box-shadow: 0 0 0 3px rgba(30, 58, 47, 0.15);
 }
 
-/* Checkbox of modal form */
+/* Checkbox group */
 .checkbox-group {
     flex-direction: row;
     align-items: center;
     gap: 0.75rem;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-sand);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
 }
 
+.checkbox-group:hover {
+    border-color: var(--accent-forest);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--accent-forest);
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.95rem;
+    cursor: pointer;
+    flex: 1;
+}
+
+/* Modal footer buttons */
 .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 0.75rem;
     margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-sand);
+}
+
+/* --- Form Validation States (Siempre al final para mayor prioridad) --- */
+.form-group input:user-invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.form-group input:user-valid {
+    border-color: #16a34a;
 }
