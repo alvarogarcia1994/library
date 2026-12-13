@@ -42,6 +42,48 @@ const modal = document.querySelector('.modal-overlay');
 const libraryGrid = document.querySelector('.library-grid');
 const bookForm = document.querySelector('form');
 
+const titleInput = document.querySelector('#title');
+const authorInput = document.querySelector('#author');
+const pagesInput = document.querySelector('#pages');
+
+// Validating title, author and number of pages in three separated functions
+function validateTitle(){
+    titleInput.setCustomValidity('');
+
+    if (titleInput.value.trim() === '') {
+        titleInput.setCustomValidity('Please enter the book title.');
+    } else if (titleInput.validity.tooShort) {
+        titleInput.setCustomValidity('Title must be at least 2 characters long.');
+    }
+
+}
+
+function validateAuthor(){
+    authorInput.setCustomValidity('');
+
+    if(authorInput.value.trim() === ''){
+        authorInput.setCustomValidity('Please enter the author of the book');
+    } else if (authorInput.validity.tooShort){
+        authorInput.setCustomValidity("Author name must be at least 2 characters long")
+    }
+    
+}
+
+function validatePages(){
+    pagesInput.setCustomValidity('');
+    const pagesValue = Number(pagesInput.value);
+
+    if(pagesInput.value.trim() === ''){
+        pagesInput.setCustomValidity('Please enter the number of pages of the book');
+    } else if (pagesValue < 1 || !Number.isInteger(pagesValue)) {
+        pagesInput.setCustomValidity('Pages must be a whole number of at least 1.');
+    } else if (pagesInput.validity.rangeOverflow) {
+        pagesInput.setCustomValidity('Pages cannot exceed 10,000.');
+    }
+
+}
+
+
 
 // DOM Render
 function displayBooks() {
@@ -109,8 +151,21 @@ closeModalBtn.addEventListener('click', () => {
     modal.close();
 });
 
+titleInput.addEventListener('input', validateTitle);
+authorInput.addEventListener('input', validateAuthor);
+pagesInput.addEventListener('input', validatePages);
+
+
 bookForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
+    validateTitle();
+    validateAuthor();
+    validatePages();
+
+    if(!bookForm.reportValidity()){
+        return;
+    }
 
     const title = document.querySelector('#title').value.trim();
     const author = document.querySelector('#author').value.trim();
